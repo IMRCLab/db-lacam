@@ -201,7 +201,7 @@ MultiRobotTrajectory LaCAM::solve()
       }
 
       dbN_to.push_back(std::make_shared<AStarNode>());
-      double distance_to_goal = robots[r]->distance(H->dbN[r]->state_eig, problem.goals[r]);
+      double distance_to_goal = robots[r]->goal_distance(H->dbN[r]->state_eig, problem.goals[r]);
       std::cout << "robot " << r << " distance to goal: " << distance_to_goal << std::endl;
     }
     // HL Nodes can be revisitied, fix it?
@@ -726,7 +726,7 @@ bool LaCAM::is_close_config(HNode *S, std::vector<Eigen::VectorXd> Q2, double th
   int cnt = 0;
   for (size_t i = 0; i < Q1.size(); i++)
   {
-    if (robots[0]->distance(Q1.at(i), Q2.at(i)) <= threshold && S->dbN.at(i)->gScore / robots[0]->ref_dt >= max_T)
+    if (robots[0]->goal_distance(Q1.at(i), Q2.at(i)) <= threshold && S->dbN.at(i)->gScore / robots[0]->ref_dt >= max_T)
     {
       // std::cout << "close to final, robot : " << i << ", dist.: " << robots[0]->distance(Q1.at(i), Q2.at(i)) << std::endl;
       cnt++;
@@ -743,7 +743,7 @@ bool LaCAM::is_close_to_goal(std::vector<Eigen::VectorXd> Q, double threshold)
   int cnt = 0;
   for (size_t i = 0; i < Q.size(); i++)
   {
-    if (robots[0]->distance(Q.at(i), problem.goals.at(i)) <= threshold)
+    if (robots[0]->goal_distance(Q.at(i), problem.goals.at(i)) <= threshold)
       cnt++;
   }
   return (cnt == Q.size()) ? true : false;
